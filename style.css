@@ -1,0 +1,287 @@
+:root{
+  --bg1:#0f1020;
+  --bg2:#1b1d3a;
+  --card:#14162b;
+  --text:#f2f3ff;
+  --muted:#b7b8d6;
+  --yes:#4ade80;
+  --yes2:#22c55e;
+  --no:#fb7185;
+  --shadow: 0 20px 60px rgba(0,0,0,.45);
+  --radius: 22px;
+}
+
+*{ box-sizing:border-box; }
+html,body{ height:100%; }
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+  color:var(--text);
+  background:
+    radial-gradient(1000px 600px at 20% 10%, rgba(251,113,133,.25), transparent 55%),
+    radial-gradient(900px 600px at 80% 20%, rgba(74,222,128,.22), transparent 55%),
+    linear-gradient(160deg, var(--bg1), var(--bg2));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+
+.card{
+  width:min(560px, 100%);
+  background: rgba(20, 22, 43, .88);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 26px 22px 18px;
+  position: relative;
+  overflow: hidden;
+
+  /* ⛔️ quitamos el tilt 3D (era parte del lag) */
+  transform-style: flat;
+  will-change: auto;
+}
+
+/* ===== Fondo fluido sin canvas (liviano) ===== */
+.card::before,
+.card::after{
+  content:"";
+  position:absolute;
+  width: 520px;
+  height: 520px;
+  border-radius: 999px;
+  filter: blur(38px);
+
+  /* un pelín más visible */
+  opacity: .68;
+
+  z-index:0;
+  pointer-events: none;
+  transform: translate3d(0,0,0);
+}
+
+.card::before{
+  background: radial-gradient(circle at 30% 30%,
+    rgba(251,113,133,.65),
+    rgba(251,113,133,0) 60%);
+  top: -280px;
+  left: -220px;
+  animation: blobA 10s ease-in-out infinite;
+}
+
+.card::after{
+  background: radial-gradient(circle at 60% 40%,
+    rgba(74,222,128,.35),
+    rgba(74,222,128,0) 62%);
+  bottom: -320px;
+  right: -260px;
+  animation: blobB 12s ease-in-out infinite;
+}
+
+.bg-blob{
+  position:absolute;
+  width: 420px;
+  height: 420px;
+  border-radius: 999px;
+  filter: blur(34px);
+
+  /* un pelín más visible */
+  opacity: .48;
+
+  z-index: 0;
+  pointer-events:none;
+  background: radial-gradient(circle at 50% 50%,
+    rgba(255,255,255,.20),
+    rgba(255,255,255,0) 65%);
+  left: 55%;
+  top: 15%;
+  transform: translate(-50%, -50%);
+  animation: blobC 14s ease-in-out infinite;
+}
+
+.glitter{
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background:
+    radial-gradient(1px 1px at 12% 22%, rgba(255,255,255,.55), transparent 55%),
+    radial-gradient(1px 1px at 30% 75%, rgba(255,255,255,.40), transparent 55%),
+    radial-gradient(1px 1px at 76% 18%, rgba(255,255,255,.55), transparent 55%),
+    radial-gradient(1px 1px at 82% 62%, rgba(255,255,255,.35), transparent 55%),
+    radial-gradient(1px 1px at 58% 44%, rgba(255,255,255,.45), transparent 55%);
+
+  /* un pelín más visible */
+  opacity: .72;
+
+  animation: twinkle 3.8s ease-in-out infinite;
+}
+
+/* ✅ FIX: solo el contenido va arriba del fondo */
+.card > *:not(.glitter):not(.bg-blob){
+  position: relative;
+  z-index: 1;
+}
+
+/* (extra) por si algún navegador raro insiste */
+.glitter, .bg-blob{
+  z-index: 0;
+}
+
+@keyframes blobA{
+  0%,100%{ transform: translate(-10px, 0px) scale(1); }
+  50%{ transform: translate(40px, 30px) scale(1.08); }
+}
+@keyframes blobB{
+  0%,100%{ transform: translate(0px, 0px) scale(1); }
+  50%{ transform: translate(-45px, -25px) scale(1.06); }
+}
+@keyframes blobC{
+  0%,100%{ transform: translate(-50%, -50%) scale(1); }
+  50%{ transform: translate(-48%, -52%) scale(1.07); }
+}
+@keyframes twinkle{
+  0%,100%{ opacity: .55; }
+  50%{ opacity: .85; }
+}
+
+.badge{
+  display:inline-block;
+  font-size: 12px;
+  letter-spacing:.4px;
+  color: rgba(255,255,255,.9);
+  background: rgba(255,255,255,.08);
+  padding: 8px 10px;
+  border-radius: 999px;
+  border:1px solid rgba(255,255,255,.10);
+}
+
+h1{
+  margin: 14px 0 8px;
+  font-size: 40px;
+  line-height: 1.05;
+}
+
+.subtitle{
+  margin:0 0 16px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.highlight{
+  color: var(--text);
+  font-weight: 650;
+  text-decoration: underline rgba(251,113,133,.55);
+  text-underline-offset: 4px;
+}
+
+.scene{
+  margin: 12px 0 18px;
+  padding: 14px;
+  border-radius: 16px;
+  background: rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.07);
+}
+
+.gif{
+  font-size: 34px;
+  animation: floaty 2.6s ease-in-out infinite;
+}
+
+@keyframes floaty{
+  0%,100%{ transform: translateY(0); }
+  50%{ transform: translateY(-8px); }
+}
+
+.tiny{
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: rgba(255,255,255,.72);
+}
+
+.buttons{
+  position: relative;
+  display:flex;
+  gap: 12px;
+  align-items:center;
+  justify-content:center;
+  padding: 10px 0 4px;
+  min-height: 90px;
+}
+
+.btn{
+  border:0;
+  border-radius: 999px;
+  padding: 14px 18px;
+  font-weight: 700;
+  font-size: 16px;
+  cursor:pointer;
+  user-select:none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .12s ease, filter .12s ease, box-shadow .12s ease;
+}
+
+.btn:active{ transform: scale(.98); }
+
+.yes{
+  background: linear-gradient(180deg, var(--yes), var(--yes2));
+  color: #06230f;
+  box-shadow: 0 12px 30px rgba(34,197,94,.25);
+}
+
+.no{
+  background: rgba(251,113,133,.14);
+  color: var(--text);
+  border: 1px solid rgba(251,113,133,.35);
+
+  /* ✅ movimiento suave cuando se escapa */
+  transition: left .12s ease-out, top .12s ease-out, transform .12s ease;
+}
+
+.ghost{
+  background: rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.10);
+  color: rgba(255,255,255,.88);
+}
+
+.btn:hover{ filter: brightness(1.03); }
+
+.result{
+  margin-top: 16px;
+  padding: 14px;
+  border-radius: 16px;
+  background: rgba(74,222,128,.08);
+  border: 1px solid rgba(74,222,128,.22);
+}
+
+.result h2{
+  margin: 0 0 6px;
+  font-size: 22px;
+}
+
+.result p{
+  margin: 0 0 12px;
+  color: rgba(255,255,255,.86);
+  line-height: 1.45;
+}
+
+.actions{
+  display:flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.hidden{ display:none; }
+
+.footer{
+  margin-top: 14px;
+  font-size: 12px;
+  color: rgba(255,255,255,.55);
+  display:flex;
+  gap:6px;
+  justify-content:center;
+  align-items:center;
+}
+.heart{ color: rgba(251,113,133,.95); }

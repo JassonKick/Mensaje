@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Una pregunta importante</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="card" aria-live="polite">
+    <div class="glitter" aria-hidden="true"></div>
+    <div class="bg-blob" aria-hidden="true"></div>
+    <div class="badge">💌 Mi intento de esta semana</div>
+
+    <h1>Oye Hermosa…</h1>
+    <p class="subtitle">
+      Tengo una idea: <span class="highlight">Tengamos una cita ya sea el 14F u otro dia dentro de este mes</span> 
+    </p>
+
+    <div class="scene">
+      <div class="gif">✨</div>
+      <p class="tiny">
+        Responde con honestidad… pero igual el universo tiene preferencias.
+      </p>
+    </div>
+
+    <div class="buttons" id="buttonsArea">
+      <button id="yesBtn" class="btn yes">Sí, obvio 💖</button>
+
+      <button id="noBtn" class="btn no" aria-label="No">
+        No 🙃
+      </button>
+    </div>
+
+    <section id="result" class="result hidden">
+      <h2>Perfecto 😌</h2>
+      <p id="resultText"></p>
+      <div class="actions">
+        <a id="whatsLink" class="btn yes" target="_blank" rel="noopener">Confirmar por WhatsApp 📲</a>
+        <button id="againBtn" class="btn ghost">Volver a verlo</button>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Hecho con</span> <span class="heart">♥</span> <span>y mucha trampa</span>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
