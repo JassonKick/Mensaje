@@ -8,7 +8,7 @@ const buttonsArea = document.getElementById("buttonsArea");
 
 // ✅ Personaliza esto:
 const YOUR_NAME = "Jason";
-const THEIR_NAME = "PRIN"; // puedes poner su nombre
+const THEIR_NAME = "Sofi"; // puedes poner su nombre
 const WHATS_NUMBER_INTERNATIONAL = "56972731553"; // ej: 56912345678 (Chile)
 
 // Mensaje para WhatsApp
